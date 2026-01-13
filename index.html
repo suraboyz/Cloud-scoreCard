@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Migration Deal Scorecard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+        .option-card { transition: all 0.2s; cursor: pointer; }
+        .option-card:hover { border-color: #3b82f6; }
+        .option-selected { border-color: #2563eb; background-color: #eff6ff; ring: 2px; ring-color: #2563eb; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 pb-24">
+
+    <!-- Header -->
+    <header class="bg-blue-900 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold flex items-center gap-2">
+                    <i data-lucide="cloud-lightning" class="w-6 h-6"></i>
+                    Deal Validation Scorecard
+                </h1>
+                <p class="text-xs text-blue-200">Cloud Migration Product Development</p>
+            </div>
+            <div class="text-right">
+                <div class="text-xs opacity-80">Total Score</div>
+                <div id="header-score" class="text-2xl font-bold text-yellow-400">0</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 space-y-6">
+
+        <!-- Intro -->
+        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+            <p class="text-sm text-gray-600">
+                เลือกคำตอบที่ตรงกับสถานการณ์ปัจจุบันของลูกค้ามากที่สุด ระบบจะคำนวณ Win Rate ให้โดยอัตโนมัติ
+            </p>
+        </div>
+
+        <!-- Form Container -->
+        <div id="quiz-container" class="space-y-8">
+            <!-- Content will be injected by JS -->
+        </div>
+
+    </main>
+
+    <!-- Sticky Footer for Result -->
+    <footer class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-300 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] p-4 z-40">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4 w-full sm:w-auto">
+                <div class="text-center sm:text-left">
+                    <div class="text-sm text-gray-500">Weighted Score</div>
+                    <div id="final-score" class="text-3xl font-bold text-gray-800">0.0</div>
+                </div>
+                <div class="h-10 w-px bg-gray-300 mx-2"></div>
+                <div id="status-badge" class="px-4 py-2 rounded-full font-bold text-sm bg-gray-200 text-gray-500 w-full sm:w-auto text-center">
+                    Pending
+                </div>
+            </div>
+            
+            <div class="flex gap-2 w-full sm:w-auto">
+                <button onclick="resetForm()" class="flex-1 sm:flex-none px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 text-gray-600 flex items-center justify-center gap-2 transition">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+                </button>
+                <button onclick="copyResult()" class="flex-1 sm:flex-none px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium flex items-center justify-center gap-2 shadow-md transition">
+                    <i data-lucide="clipboard-copy" class="w-4 h-4"></i> Copy Result
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Templates -->
+    <script>
+        const categories = [
+            {
+                id: "pain_point",
+                title: "1. Pain Point",
+                weight: 20,
+                color: "blue",
+                questions: [
+                    {
+                        q: "1. วิกฤตที่ต้องทำตอนนี้ (Critical Event)?",
+                        high: "มี Deadline ชัดเจน (เช่น DC ปิด, สัญญาหมด)",
+                        medium: "มีปัญหาประสิทธิภาพ แต่ยังพอทนได้",
+                        low: "แค่หาข้อมูลเบื้องต้น / อยากลองของใหม่"
+                    },
+                    {
+                        q: "2. ผลกระทบหากโครงการล่าช้า?",
+                        high: "เสียรายได้โดยตรง / โดนค่าปรับ",
+                        medium: "ทำงานลำบากขึ้น ประสิทธิภาพลดลง",
+                        low: "ไม่มีผลกระทบที่วัดผลได้"
+                    },
+                    {
+                        q: "3. C-Level เห็นพ้องกับโครงการนี้แค่ไหน?",
+                        high: "เป็น Strategic Goal ที่ C-Level สั่งการ",
+                        medium: "IT Manager ผลักดัน / อนุมัติหลักการแล้ว",
+                        low: "เป็นแค่โปรเจกต์ศึกษาของทีม Technical"
+                    }
+                ]
+            },
+            {
+                id: "budget",
+                title: "2. Budget",
+                weight: 20,
+                color: "emerald",
+                questions: [
+                    {
+                        q: "4. งบประมาณถูกจัดสรรไว้ในส่วนใด?",
+                        high: "มีงบอนุมัติแล้ว (Approved Budget)",
+                        medium: "กำลังของบ / มีงบรวมๆ ไม่เจาะจง",
+                        low: "ยังไม่มีงบ / รอตั้งงบปีหน้า"
+                    },
+                    {
+                        q: "5. ลูกค้ายอมรับโมเดลการจ่ายแบบ OpEx ได้หรือไม่?",
+                        high: "เข้าใจและต้องการจ่ายตามจริง (Pay-as-you-go)",
+                        medium: "ยอมรับได้ แต่ต้องทำ TCO เปรียบเทียบหนัก",
+                        low: "ยืนยันจะจ่ายแบบซื้อขาด (CapEx) เท่านั้น"
+                    },
+                    {
+                        q: "6. งบที่ตั้งไว้สอดคล้องกับราคาตลาดหรือไม่?",
+                        high: "ครอบคลุมทั้งค่า Migration และรายเดือน",
+                        medium: "มีงบพอค่า Cloud แต่อาจขาดค่า Service",
+                        low: "งบต่ำกว่าความจริงมาก (Under Budget)"
+                    }
+                ]
+            },
+            {
+                id: "authority",
+                title: "3. Authority",
+                weight: 15,
+                color: "indigo",
+                questions: [
+                    {
+                        q: "7. เข้าถึง Economic Buyer (คนเซ็นเช็ค) หรือยัง?",
+                        high: "ได้นำเสนอและคุยกับคนตัดสินใจโดยตรงแล้ว",
+                        medium: "คุยผ่านเลขา/ตัวแทน ที่ส่งสารต่อได้",
+                        low: "คุยกับคนใช้งานที่ไม่มีอำนาจตัดสินใจ"
+                    },
+                    {
+                        q: "8. มี Internal Champion ช่วยเราปิดดีลหรือไม่?",
+                        high: "มีคนวงในคอยเชียร์และบอกข้อมูลคู่แข่ง",
+                        medium: "มีคนชอบ Solution แต่ไม่มีอำนาจต่อรอง",
+                        low: "ไม่มีคนช่วย / คนในเฉยเมย"
+                    },
+                    {
+                        q: "9. ทีม Security/Legal เป็นอุปสรรคหรือไม่?",
+                        high: "ผ่านการตรวจสอบแล้ว ไม่มีเงื่อนไขติดขัด",
+                        medium: "มีเงื่อนไขเยอะ แต่ปรับจูน Solution ได้",
+                        low: "มีเงื่อนไขที่เป็น Deal Breaker (เช่น ห้ามออกนอกประเทศ)"
+                    }
+                ]
+            },
+            {
+                id: "timeline",
+                title: "4. Timeline",
+                weight: 15,
+                color: "purple",
+                questions: [
+                    {
+                        q: "10. วันที่ต้อง Go-live แน่นอนคือเมื่อไหร่?",
+                        high: "ระบุวันชัดเจน สอดคล้องแผนงาน",
+                        medium: "ระบุเป็นไตรมาส เลื่อนได้เล็กน้อย",
+                        low: "ยังไม่มีกำหนดการที่แน่นอน (TBD)"
+                    },
+                    {
+                        q: "11. ขั้นตอนการจัดซื้อ (Procurement) นานแค่ไหน?",
+                        high: "เร็ว (1-4 สัปดาห์) / ช่องทางพิเศษ",
+                        medium: "มาตรฐาน (1-2 เดือน)",
+                        low: "ซับซ้อน / ต้องประมูล (3-6 เดือน+)"
+                    },
+                    {
+                        q: "12. ความพร้อมของทีมงานลูกค้า?",
+                        high: "เตรียมทีมไว้ Support การย้ายระบบแล้ว",
+                        medium: "งานล้นมือ แต่พอจัดสรรเวลาได้",
+                        low: "ไม่มีคนช่วยเลย คาดหวังเราทำ 100%"
+                    }
+                ]
+            },
+            {
+                id: "technical",
+                title: "5. Technical Fit",
+                weight: 30,
+                color: "orange",
+                questions: [
+                    {
+                        q: "13. ความซับซ้อนของระบบเดิม (Legacy)?",
+                        high: "Standard VM/Container (ย้ายง่าย)",
+                        medium: "ต้องแก้ Code หรือปรับ DB เล็กน้อย",
+                        low: "ระบบเก่ามาก / Cloud ไม่รองรับ"
+                    },
+                    {
+                        q: "14. ความพร้อมด้าน Network/Connectivity?",
+                        high: "มี Link ความเร็วสูง / แผนย้ายข้อมูลชัดเจน",
+                        medium: "Bandwidth จำกัด / ใช้ Physical Disk ย้าย",
+                        low: "ข้อมูลเยอะมาก และไม่มีทางเชื่อมต่อที่ดี"
+                    },
+                    {
+                        q: "15. Solution ของเราแก้ปัญหาได้ตรงจุดไหม?",
+                        high: "ตรงจุด 100% มี Case Study อ้างอิง",
+                        medium: "แก้ได้ 70-80% ส่วนที่เหลือใช้ 3rd party",
+                        low: "ต้อง Customize ใหม่หมด / เราไม่ชำนาญ"
+                    }
+                ]
+            }
+        ];
+
+        let scores = new Array(15).fill(null); // Store raw scores (0, 2, 5) or null if unselected
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            let questionGlobalIndex = 0;
+
+            categories.forEach(cat => {
+                const section = document.createElement('div');
+                section.className = `border-t-4 border-${cat.color}-500 bg-white rounded-lg shadow-sm overflow-hidden`;
+                
+                let html = `
+                    <div class="bg-gray-50 p-4 border-b border-gray-100 flex justify-between items-center">
+                        <h2 class="text-lg font-bold text-gray-800">${cat.title}</h2>
+                        <span class="text-xs font-medium px-2 py-1 bg-gray-200 rounded text-gray-600">Weight ${cat.weight}%</span>
+                    </div>
+                    <div class="p-4 space-y-6">
+                `;
+
+                cat.questions.forEach(q => {
+                    const currentIndex = questionGlobalIndex;
+                    html += `
+                        <div class="space-y-3">
+                            <p class="font-medium text-gray-800 text-sm md:text-base">${q.q}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <!-- High Option -->
+                                <div onclick="selectOption(${currentIndex}, 5)" 
+                                     id="opt-${currentIndex}-5"
+                                     class="option-card border border-gray-200 rounded-lg p-3 relative hover:shadow-md">
+                                    <div class="flex items-start gap-2">
+                                        <div class="w-4 h-4 mt-1 rounded-full border border-gray-300 flex-shrink-0 flex items-center justify-center">
+                                            <div class="w-2 h-2 rounded-full bg-green-500 hidden indicator"></div>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-bold text-green-600 mb-1">High (5)</div>
+                                            <div class="text-xs text-gray-600 leading-tight">${q.high}</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Medium Option -->
+                                <div onclick="selectOption(${currentIndex}, 2)" 
+                                     id="opt-${currentIndex}-2"
+                                     class="option-card border border-gray-200 rounded-lg p-3 relative hover:shadow-md">
+                                    <div class="flex items-start gap-2">
+                                        <div class="w-4 h-4 mt-1 rounded-full border border-gray-300 flex-shrink-0 flex items-center justify-center">
+                                            <div class="w-2 h-2 rounded-full bg-yellow-500 hidden indicator"></div>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-bold text-yellow-600 mb-1">Medium (2)</div>
+                                            <div class="text-xs text-gray-600 leading-tight">${q.medium}</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Low Option -->
+                                <div onclick="selectOption(${currentIndex}, 0)" 
+                                     id="opt-${currentIndex}-0"
+                                     class="option-card border border-gray-200 rounded-lg p-3 relative hover:shadow-md">
+                                    <div class="flex items-start gap-2">
+                                        <div class="w-4 h-4 mt-1 rounded-full border border-gray-300 flex-shrink-0 flex items-center justify-center">
+                                            <div class="w-2 h-2 rounded-full bg-red-500 hidden indicator"></div>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-bold text-red-600 mb-1">Low (0)</div>
+                                            <div class="text-xs text-gray-600 leading-tight">${q.low}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    questionGlobalIndex++;
+                });
+
+                html += `</div>`;
+                section.innerHTML = html;
+                container.appendChild(section);
+            });
+
+            lucide.createIcons();
+        }
+
+        function selectOption(qIndex, value) {
+            scores[qIndex] = value;
+            
+            // Visual Update
+            [0, 2, 5].forEach(v => {
+                const el = document.getElementById(`opt-${qIndex}-${v}`);
+                const indicator = el.querySelector('.indicator');
+                
+                if (v === value) {
+                    el.classList.add('option-selected', 'bg-blue-50', 'border-blue-500');
+                    el.classList.remove('border-gray-200');
+                    indicator.classList.remove('hidden');
+                } else {
+                    el.classList.remove('option-selected', 'bg-blue-50', 'border-blue-500');
+                    el.classList.add('border-gray-200');
+                    indicator.classList.add('hidden');
+                }
+            });
+
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let totalWeightedScore = 0;
+            let questionPointer = 0;
+
+            categories.forEach(cat => {
+                let catScore = 0;
+                let count = 0;
+                
+                for(let i=0; i<3; i++) {
+                    const val = scores[questionPointer];
+                    if (val !== null) {
+                        catScore += val;
+                        count++; // Count even if 0, to know if question was answered
+                    }
+                    questionPointer++;
+                }
+
+                // Logic: (Sum of Category / 15) * Weight
+                // Note: We calculate based on potential max if all answered, but for UX, we treat unanswered as 0 temporarily but strictly it's weighted sum.
+                const catWeighted = (catScore / 15) * cat.weight;
+                totalWeightedScore += catWeighted;
+            });
+
+            // Update UI
+            const formattedScore = totalWeightedScore.toFixed(1);
+            document.getElementById('final-score').innerText = formattedScore;
+            document.getElementById('header-score').innerText = Math.round(totalWeightedScore);
+
+            updateStatus(totalWeightedScore);
+        }
+
+        function updateStatus(score) {
+            const badge = document.getElementById('status-badge');
+            let text = "";
+            let classes = "";
+            let color = "";
+
+            if (score >= 75) {
+                text = "MUST WIN (High Prob.)";
+                classes = "bg-green-100 text-green-700 border border-green-200";
+            } else if (score >= 45) {
+                text = "QUALIFIED (Nurture)";
+                classes = "bg-yellow-100 text-yellow-700 border border-yellow-200";
+            } else {
+                text = "DISQUALIFY (Low Prob.)";
+                classes = "bg-red-100 text-red-700 border border-red-200";
+            }
+
+            // Check if all questions answered? Optional, but good UX.
+            const answeredCount = scores.filter(s => s !== null).length;
+            if (answeredCount < 15) {
+                text += ` (${answeredCount}/15)`;
+            }
+
+            badge.className = `px-4 py-2 rounded-full font-bold text-sm text-center w-full sm:w-auto shadow-sm ${classes}`;
+            badge.innerText = text;
+        }
+
+        function resetForm() {
+            if(confirm("ล้างค่าทั้งหมด?")) {
+                scores.fill(null);
+                document.querySelectorAll('.option-card').forEach(el => {
+                    el.classList.remove('option-selected', 'bg-blue-50', 'border-blue-500');
+                    el.classList.add('border-gray-200');
+                    el.querySelector('.indicator').classList.add('hidden');
+                });
+                calculateScore();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function copyResult() {
+            const score = document.getElementById('final-score').innerText;
+            const status = document.getElementById('status-badge').innerText;
+            
+            // Build simple report
+            let report = `Cloud Deal Scorecard Result\n`;
+            report += `---------------------------\n`;
+            report += `Total Score: ${score}/100\n`;
+            report += `Status: ${status}\n`;
+            report += `---------------------------\n`;
+            
+            let qIdx = 0;
+            categories.forEach(cat => {
+                let subScore = 0;
+                let subMax = 15;
+                for(let i=0; i<3; i++) {
+                   subScore += (scores[qIdx] || 0);
+                   qIdx++;
+                }
+                report += `${cat.title}: ${(subScore/subMax*cat.weight).toFixed(1)} / ${cat.weight} pts\n`;
+            });
+
+            navigator.clipboard.writeText(report).then(() => {
+                const btn = document.querySelector('button[onclick="copyResult()"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> Copied!`;
+                lucide.createIcons();
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    lucide.createIcons();
+                }, 2000);
+            });
+        }
+
+        // Init
+        renderQuiz();
+        calculateScore();
+    </script>
+</body>
+</html>
