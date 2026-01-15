@@ -12,9 +12,11 @@
         .option-card { transition: all 0.2s; cursor: pointer; }
         .option-card:hover { border-color: #3b82f6; }
         .option-selected { border-color: #2563eb; background-color: #eff6ff; ring: 2px; ring-color: #2563eb; }
+        /* Require field indicator */
+        .required-asterisk::after { content: " *"; color: #ef4444; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 pb-24">
+<body class="bg-gray-50 text-gray-800 pb-32">
 
     <!-- Header -->
     <header class="bg-blue-900 text-white p-4 shadow-lg sticky top-0 z-50">
@@ -22,7 +24,7 @@
             <div>
                 <h1 class="text-xl font-bold flex items-center gap-2">
                     <i data-lucide="cloud-lightning" class="w-6 h-6"></i>
-                    Deal Validation Scorecard
+                    Deal Scorecard
                 </h1>
                 <p class="text-xs text-blue-200">Cloud Migration Product Development</p>
             </div>
@@ -35,11 +37,36 @@
 
     <main class="max-w-4xl mx-auto p-4 space-y-6">
 
-        <!-- Intro -->
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-            <p class="text-sm text-gray-600">
-                เลือกคำตอบที่ตรงกับสถานการณ์ปัจจุบันของลูกค้ามากที่สุด ระบบจะคำนวณ Win Rate ให้โดยอัตโนมัติ
-            </p>
+        <!-- Intro & Basic Info Form -->
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 space-y-4">
+            <h2 class="text-lg font-bold text-gray-800 border-b pb-2 flex items-center gap-2">
+                <i data-lucide="user-pen" class="w-5 h-5 text-blue-600"></i>
+                ข้อมูลผู้กรอกและลูกค้า
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="sales_name" class="block text-sm font-medium text-gray-700 mb-1 required-asterisk">ชื่อผู้ใส่ข้อมูล (Sales Name)</label>
+                    <input type="text" id="sales_name" placeholder="Ex. Somchai Jai-dee" 
+                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                </div>
+                <div>
+                    <label for="customer_name" class="block text-sm font-medium text-gray-700 mb-1 required-asterisk">ชื่อลูกค้า (End User)</label>
+                    <input type="text" id="customer_name" placeholder="Ex. ABC Company Ltd." 
+                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                </div>
+            </div>
+
+            <div>
+                <label for="tech_req" class="block text-sm font-medium text-gray-700 mb-1">Technical Requirement</label>
+                <textarea id="tech_req" rows="4" placeholder="Ex. Windows server CPU4 RAM8 Disk 100 GB&#10;Files share server CPU2 RAM4 Disk 500 GB&#10;App server CPU4 RAM8 Disk 100 GB" 
+                       class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition font-mono text-sm"></textarea>
+            </div>
+            
+            <div class="p-3 bg-blue-50 text-blue-800 text-sm rounded border border-blue-100 flex gap-2">
+                <i data-lucide="info" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                <p>กรุณากรอกข้อมูลให้ครบถ้วนก่อนกด Submit เพื่อส่งอีเมล</p>
+            </div>
         </div>
 
         <!-- Form Container -->
@@ -52,29 +79,32 @@
     <!-- Sticky Footer for Result -->
     <footer class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-300 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] p-4 z-40">
         <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <!-- Score Display -->
             <div class="flex items-center gap-4 w-full sm:w-auto">
                 <div class="text-center sm:text-left">
                     <div class="text-sm text-gray-500">Weighted Score</div>
                     <div id="final-score" class="text-3xl font-bold text-gray-800">0.0</div>
                 </div>
                 <div class="h-10 w-px bg-gray-300 mx-2"></div>
-                <div id="status-badge" class="px-4 py-2 rounded-full font-bold text-sm bg-gray-200 text-gray-500 w-full sm:w-auto text-center">
+                <div id="status-badge" class="px-4 py-2 rounded-full font-bold text-sm bg-gray-200 text-gray-500 w-full sm:w-auto text-center flex-1 sm:flex-none">
                     Pending
                 </div>
             </div>
             
+            <!-- Actions -->
             <div class="flex gap-2 w-full sm:w-auto">
-                <button onclick="resetForm()" class="flex-1 sm:flex-none px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 text-gray-600 flex items-center justify-center gap-2 transition">
-                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+                <button onclick="resetForm()" class="px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 text-gray-600 flex items-center justify-center gap-2 transition" title="Reset Form">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                 </button>
-                <button onclick="copyResult()" class="flex-1 sm:flex-none px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium flex items-center justify-center gap-2 shadow-md transition">
-                    <i data-lucide="clipboard-copy" class="w-4 h-4"></i> Copy Result
+                <button onclick="submitToEmail()" class="flex-1 sm:flex-none px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-bold flex items-center justify-center gap-2 shadow-md transition group">
+                    <span>Submit via Email</span>
+                    <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
                 </button>
             </div>
         </div>
     </footer>
 
-    <!-- Templates -->
+    <!-- Templates & Logic -->
     <script>
         const categories = [
             {
@@ -84,8 +114,8 @@
                 color: "blue",
                 questions: [
                     {
-                        q: "1. วิกฤตที่ต้องทำตอนนี้ (Critical Event)?",
-                        high: "มี Deadline ชัดเจน (เช่น DC ปิด, สัญญาหมด)",
+                        q: "1. ปัญหาหลักของลูกค้า (Customer painpoint)?",
+                        high: "มี Deadline migration ชัดเจน (เช่น DC ปิด, สัญญาหมด)",
                         medium: "มีปัญหาประสิทธิภาพ แต่ยังพอทนได้",
                         low: "แค่หาข้อมูลเบื้องต้น / อยากลองของใหม่"
                     },
@@ -209,7 +239,7 @@
             }
         ];
 
-        let scores = new Array(15).fill(null); // Store raw scores (0, 2, 5) or null if unselected
+        let scores = new Array(15).fill(null); 
 
         function renderQuiz() {
             const container = document.getElementById('quiz-container');
@@ -325,30 +355,26 @@
                     const val = scores[questionPointer];
                     if (val !== null) {
                         catScore += val;
-                        count++; // Count even if 0, to know if question was answered
+                        count++;
                     }
                     questionPointer++;
                 }
-
-                // Logic: (Sum of Category / 15) * Weight
-                // Note: We calculate based on potential max if all answered, but for UX, we treat unanswered as 0 temporarily but strictly it's weighted sum.
                 const catWeighted = (catScore / 15) * cat.weight;
                 totalWeightedScore += catWeighted;
             });
 
-            // Update UI
             const formattedScore = totalWeightedScore.toFixed(1);
             document.getElementById('final-score').innerText = formattedScore;
             document.getElementById('header-score').innerText = Math.round(totalWeightedScore);
 
             updateStatus(totalWeightedScore);
+            return formattedScore; // Return for use in email
         }
 
         function updateStatus(score) {
             const badge = document.getElementById('status-badge');
             let text = "";
             let classes = "";
-            let color = "";
 
             if (score >= 75) {
                 text = "MUST WIN (High Prob.)";
@@ -361,7 +387,6 @@
                 classes = "bg-red-100 text-red-700 border border-red-200";
             }
 
-            // Check if all questions answered? Optional, but good UX.
             const answeredCount = scores.filter(s => s !== null).length;
             if (answeredCount < 15) {
                 text += ` (${answeredCount}/15)`;
@@ -374,6 +399,10 @@
         function resetForm() {
             if(confirm("ล้างค่าทั้งหมด?")) {
                 scores.fill(null);
+                document.getElementById('sales_name').value = '';
+                document.getElementById('customer_name').value = '';
+                document.getElementById('tech_req').value = '';
+                
                 document.querySelectorAll('.option-card').forEach(el => {
                     el.classList.remove('option-selected', 'bg-blue-50', 'border-blue-500');
                     el.classList.add('border-gray-200');
@@ -384,38 +413,77 @@
             }
         }
 
-        function copyResult() {
+        function submitToEmail() {
+            // 1. Validate Inputs
+            const salesName = document.getElementById('sales_name').value.trim();
+            const customerName = document.getElementById('customer_name').value.trim();
+            const techReq = document.getElementById('tech_req').value.trim();
+
+            if (!salesName || !customerName) {
+                alert("กรุณากรอกข้อมูล 'ชื่อผู้ใส่ข้อมูล' และ 'ชื่อลูกค้า' ให้ครบถ้วน");
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Highlight inputs
+                if(!salesName) document.getElementById('sales_name').classList.add('border-red-500');
+                if(!customerName) document.getElementById('customer_name').classList.add('border-red-500');
+                return;
+            } else {
+                 document.getElementById('sales_name').classList.remove('border-red-500');
+                 document.getElementById('customer_name').classList.remove('border-red-500');
+            }
+
+            // 2. Prepare Data
             const score = document.getElementById('final-score').innerText;
             const status = document.getElementById('status-badge').innerText;
+            const recipient = "surasak.eiamphinit@truecorp.co.th";
+            const subject = `Deal Scorecard: ${customerName} (Score: ${score})`;
+
+            // 3. Construct Email Body (Readable Text)
+            let body = `Deal Validation Scorecard Result\n`;
+            body += `================================\n`;
+            body += `End User: ${customerName}\n`;
+            body += `Sales Rep: ${salesName}\n`;
+            body += `Date: ${new Date().toLocaleDateString('th-TH')}\n`;
             
-            // Build simple report
-            let report = `Cloud Deal Scorecard Result\n`;
-            report += `---------------------------\n`;
-            report += `Total Score: ${score}/100\n`;
-            report += `Status: ${status}\n`;
-            report += `---------------------------\n`;
-            
+            if (techReq) {
+                body += `\n[Technical Requirement]\n${techReq}\n`;
+            }
+
+            body += `\nScore: ${score} / 100\n`;
+            body += `Status: ${status}\n`;
+            body += `================================\n\n`;
+            body += `[Detailed Breakdown]\n`;
+
             let qIdx = 0;
             categories.forEach(cat => {
                 let subScore = 0;
                 let subMax = 15;
+                let catQuestionsText = "";
+                
                 for(let i=0; i<3; i++) {
-                   subScore += (scores[qIdx] || 0);
+                   const val = scores[qIdx];
+                   subScore += (val || 0);
+                   
+                   // Add question details (simplified)
+                   const qNum = i+1;
+                   const qScoreText = val !== null ? val : "-";
+                   catQuestionsText += `   Q${qIdx+1}: ${qScoreText} pts\n`;
+                   
                    qIdx++;
                 }
-                report += `${cat.title}: ${(subScore/subMax*cat.weight).toFixed(1)} / ${cat.weight} pts\n`;
+                const weightedCatScore = (subScore/subMax*cat.weight).toFixed(1);
+                
+                body += `\n${cat.title} (${weightedCatScore}/${cat.weight} pts)\n`;
+                body += catQuestionsText;
             });
+            
+            body += `\n\nSubmitted via Web Scorecard.`;
 
-            navigator.clipboard.writeText(report).then(() => {
-                const btn = document.querySelector('button[onclick="copyResult()"]');
-                const originalText = btn.innerHTML;
-                btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> Copied!`;
-                lucide.createIcons();
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    lucide.createIcons();
-                }, 2000);
-            });
+            // 4. Open Mail Client
+            // Use encodeURIComponent for safety
+            const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            window.location.href = mailtoLink;
         }
 
         // Init
