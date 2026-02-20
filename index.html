@@ -464,20 +464,26 @@
                    const val = scores[qIdx];
                    subScore += (val || 0);
                    
-                   // Add question details (simplified)
-                   const qNum = i+1;
-                   const qScoreText = val !== null ? val : "-";
-                   catQuestionsText += `   Q${qIdx+1}: ${qScoreText} pts\n`;
+                   const questionObj = cat.questions[i];
+                   let answerText = "- ยังไม่ได้ตอบ -";
+                   if (val === 5) answerText = `[High - 5 pts] ${questionObj.high}`;
+                   else if (val === 2) answerText = `[Medium - 2 pts] ${questionObj.medium}`;
+                   else if (val === 0) answerText = `[Low - 0 pts] ${questionObj.low}`;
+                   
+                   catQuestionsText += `   Q${qIdx+1}: ${questionObj.q}\n`;
+                   catQuestionsText += `   => ${answerText}\n\n`;
                    
                    qIdx++;
                 }
                 const weightedCatScore = (subScore/subMax*cat.weight).toFixed(1);
                 
-                body += `\n${cat.title} (${weightedCatScore}/${cat.weight} pts)\n`;
+                body += `--------------------------------\n`;
+                body += `${cat.title} (${weightedCatScore}/${cat.weight} pts)\n`;
+                body += `--------------------------------\n`;
                 body += catQuestionsText;
             });
             
-            body += `\n\nSubmitted via Web Scorecard.`;
+            body += `Submitted via Web Scorecard.`;
 
             // 4. Open Mail Client
             // Use encodeURIComponent for safety
