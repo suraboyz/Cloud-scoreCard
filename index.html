@@ -37,6 +37,44 @@
 
     <main class="max-w-4xl mx-auto p-4 space-y-6">
 
+        <!-- System Info -->
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 space-y-4">
+            <h2 class="text-lg font-bold text-gray-800 border-b pb-2 flex items-center gap-2">
+                <i data-lucide="book-open" class="w-5 h-5 text-blue-600"></i>
+                เกี่ยวกับระบบ Deal Scorecard
+            </h2>
+            <div class="text-sm text-gray-600 space-y-4">
+                <p>
+                    <strong class="text-gray-800 text-base">📌 ระบบนี้คืออะไร?</strong><br>
+                    เครื่องมือสำหรับประเมินโอกาสความสำเร็จ (Win Rate) ในการปิดการขายโครงการ <b>Cloud Migration</b> เพื่อให้ทีมขายสามารถคัดกรองและจัดลำดับความสำคัญของลูกค้า (Lead) ได้อย่างเป็นรูปธรรม โดยพิจารณาจาก 5 หมวดหมู่สำคัญ ได้แก่ Pain Point, Budget, Authority, Timeline, และ Technical Fit
+                </p>
+                
+                <p>
+                    <strong class="text-gray-800 text-base">🧮 วิธีการพิจารณาคะแนน</strong><br>
+                    แบบประเมินมีทั้งหมด 15 ข้อ ให้ทีมขายเลือกคำตอบที่ตรงกับสถานการณ์ปัจจุบันของลูกค้ามากที่สุด <br> ตัวเลือกเรียงจากคะแนน 5 = สูง/พร้อม ไปจนถึง 1 = แย่/ไม่พร้อม โดยรูปแบบคำตอบเป็น <b> ลำดับ(คะแนน) พร้อมตัวอย่างคำตอบ </b> <br> โดยระบบจะนำคะแนนดิบไป <b>คำนวณแบบถ่วงน้ำหนัก (Weighted Score)</b> ตามสัดส่วนความสำคัญของแต่ละหมวดหมู่ <br> รวมเป็นคะแนนเต็ม 100 คะแนน
+                </p>
+                
+                <div>
+                    <strong class="text-gray-800 text-base">📊 ผลลัพธ์ที่ได้ (Status)</strong>
+                    <p class="mb-2 mt-1">คะแนนรวมที่ได้ จะถูกจัดกลุ่มสถานะของดีลเพื่อกำหนดแนวทาง (Action Plan) ดังนี้:</p>
+                    <ul class="space-y-3 bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <li class="flex items-start gap-3">
+                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold mt-0.5 min-w-[70px] text-center shadow-sm">75 - 100</span>
+                            <span><strong class="text-green-700 text-base">Must Win (High Prob.)</strong><br>ดีลคุณภาพสูง โอกาสปิดการขายมาก ควรโฟกัสและทุ่มเททรัพยากรเพื่อปิดการขายให้ได้</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs font-bold mt-0.5 min-w-[70px] text-center shadow-sm">45 - 74</span>
+                            <span><strong class="text-yellow-700 text-base">Qualified (Nurture)</strong><br>มีโอกาสปิดดีล แต่มีจุดบกพร่องที่ทำให้ลังเล ทีมขายต้องวางแผนเข้าไปอุดช่องโหว่ในข้อที่ได้คะแนนต่ำ</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold mt-0.5 min-w-[70px] text-center shadow-sm">0 - 44</span>
+                            <span><strong class="text-red-700 text-base">Disqualify (Low Prob.)</strong><br>ความเสี่ยงสูงมากที่จะเสียเวลาเปล่า หรือระบบลูกค้าไม่พร้อมทำ Cloud ควรพิจารณา Drop ดีล หรือใช้ Effort ให้น้อยที่สุด</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
         <!-- Intro & Basic Info Form -->
         <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 space-y-4">
             <h2 class="text-lg font-bold text-gray-800 border-b pb-2 flex items-center gap-2">
@@ -114,22 +152,34 @@
                 color: "blue",
                 questions: [
                     {
-                        q: "1. ปัญหาหลักของลูกค้า (Customer painpoint)?",
-                        high: "มี Deadline migration ชัดเจน (เช่น DC ปิด, สัญญาหมด)",
-                        medium: "มีปัญหาประสิทธิภาพ แต่ยังพอทนได้",
-                        low: "แค่หาข้อมูลเบื้องต้น / อยากลองของใหม่"
+                        q: "1. เหตุผลหลักของลูกค้าที่ต้องการย้ายขึ้น Cloud (Painpoint)?",
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "มี Deadline migration ชัดเจน (เช่น DC ปิด, สัญญาหมด 1-3 เดือน)" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "มีเหตุการณ์บังคับ แต่ยังมีเวลา (เช่น สัญญาหมด 6-12 เดือน)" },
+                            { val: 3, label: "ปานกลาง (3)", text: "มีปัญหาประสิทธิภาพบ่อยครั้ง แต่ยังพอทนใช้งานได้" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "มีปัญหาบ้างประปราย ต้องการหาโซลูชันเผื่ออนาคต" },
+                            { val: 1, label: "ต่ำ (1)", text: "แค่หาข้อมูลเบื้องต้น / อยากลองเทคโนโลยีใหม่" }
+                        ]
                     },
                     {
-                        q: "2. ผลกระทบหากโครงการล่าช้า?",
-                        high: "เสียรายได้โดยตรง / โดนค่าปรับ",
-                        medium: "ทำงานลำบากขึ้น ประสิทธิภาพลดลง",
-                        low: "ไม่มีผลกระทบที่วัดผลได้"
+                        q: "2. ผลกระทบกับลูกค้า หากโครงการล่าช้า?",
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "เสียรายได้โดยตรง / โดนค่าปรับมหาศาลทันที" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "เสียโอกาสทางธุรกิจ / คู่แข่งนำหน้าชัดเจน" },
+                            { val: 3, label: "ปานกลาง (3)", text: "ทำงานลำบากขึ้น ประสิทธิภาพลดลง" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "ใช้งานไม่สะดวก แต่ไม่กระทบธุรกิจหลัก" },
+                            { val: 1, label: "ต่ำ (1)", text: "ไม่มีผลกระทบที่วัดผลได้ชัดเจน" }
+                        ]
                     },
                     {
                         q: "3. C-Level เห็นพ้องกับโครงการนี้แค่ไหน?",
-                        high: "เป็น Strategic Goal ที่ C-Level สั่งการ",
-                        medium: "IT Manager ผลักดัน / อนุมัติหลักการแล้ว",
-                        low: "เป็นแค่โปรเจกต์ศึกษาของทีม Technical"
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "เป็น Strategic Goal ที่ C-Level สั่งการ" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "C-Level รับทราบและสนับสนุนงบประมาณ" },
+                            { val: 3, label: "ปานกลาง (3)", text: "IT Manager ผลักดัน / อนุมัติหลักการแล้ว" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "หัวหน้าทีม IT กำลังรวบรวมข้อมูลเสนอ" },
+                            { val: 1, label: "ต่ำ (1)", text: "เป็นแค่โปรเจกต์ศึกษาของทีม Technical" }
+                        ]
                     }
                 ]
             },
@@ -140,22 +190,34 @@
                 color: "emerald",
                 questions: [
                     {
-                        q: "4. งบประมาณถูกจัดสรรไว้ในส่วนใด?",
-                        high: "มีงบอนุมัติแล้ว (Approved Budget)",
-                        medium: "กำลังของบ / มีงบรวมๆ ไม่เจาะจง",
-                        low: "ยังไม่มีงบ / รอตั้งงบปีหน้า"
+                        q: "4. งบประมาณถูกจัดสรรไว้หรือไม่?",
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "มีงบอนุมัติแล้ว (Approved Budget)" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "มีอยู่ในแผนปีนี้ รอแค่กระบวนการจัดซื้อ" },
+                            { val: 3, label: "ปานกลาง (3)", text: "กำลังของบ / มีงบรวมๆ ไม่เจาะจง" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "ต้องรอตั้งงบประมาณในปีหน้า" },
+                            { val: 1, label: "ต่ำ (1)", text: "ยังไม่มีงบเลย / คาดหวังของฟรี" }
+                        ]
                     },
                     {
                         q: "5. ลูกค้ายอมรับโมเดลการจ่ายแบบ OpEx ได้หรือไม่?",
-                        high: "เข้าใจและต้องการจ่ายตามจริง (Pay-as-you-go)",
-                        medium: "ยอมรับได้ แต่ต้องทำ TCO เปรียบเทียบหนัก",
-                        low: "ยืนยันจะจ่ายแบบซื้อขาด (CapEx) เท่านั้น"
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "เข้าใจและต้องการจ่ายตามจริง 100%" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "สนใจ OpEx แต่อยากได้การจำกัดเพดาน (Cap)" },
+                            { val: 3, label: "ปานกลาง (3)", text: "ยอมรับได้ แต่ต้องทำ TCO เปรียบเทียบหนัก" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "ผู้บริหารยังติดภาพการซื้อขาด (CapEx)" },
+                            { val: 1, label: "ต่ำ (1)", text: "ยืนยันจะจ่ายแบบซื้อขาด (CapEx) เท่านั้น" }
+                        ]
                     },
                     {
-                        q: "6. งบที่ตั้งไว้สอดคล้องกับราคาตลาดหรือไม่?",
-                        high: "ครอบคลุมทั้งค่า Migration และรายเดือน",
-                        medium: "มีงบพอค่า Cloud แต่อาจขาดค่า Service",
-                        low: "งบต่ำกว่าความจริงมาก (Under Budget)"
+                        q: "6. งบที่ตั้งไว้ครอบคลุมค่าใช้จ่ายแค่ไหน?",
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "ครอบคลุมทั้งค่า Migration และรายเดือน" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "ครอบคลุมค่า Cloud Monthly และ Migration บางส่วน" },
+                            { val: 3, label: "ปานกลาง (3)", text: "มีงบพอค่า Cloud แต่อาจขาดค่า Service" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "งบจำกัดมาก ต้องหั่น Spec ลง" },
+                            { val: 1, label: "ต่ำ (1)", text: "งบต่ำกว่าความจริงมาก (Under Budget)" }
+                        ]
                     }
                 ]
             },
@@ -166,22 +228,34 @@
                 color: "indigo",
                 questions: [
                     {
-                        q: "7. เข้าถึง Economic Buyer (คนเซ็นเช็ค) หรือยัง?",
-                        high: "ได้นำเสนอและคุยกับคนตัดสินใจโดยตรงแล้ว",
-                        medium: "คุยผ่านเลขา/ตัวแทน ที่ส่งสารต่อได้",
-                        low: "คุยกับคนใช้งานที่ไม่มีอำนาจตัดสินใจ"
+                        q: "7. เข้าถึงผู้มีอำนาจตัดสินใจหรือไม่ ?",
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "นำเสนอและคุยกับคนตัดสินใจโดยตรง" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "คุยกับผู้บริหารระดับ Director ที่มีสิทธิ์อนุมัติ" },
+                            { val: 3, label: "ปานกลาง (3)", text: "คุยผ่านเลขา/ตัวแทน ที่ส่งสารต่อได้" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "คุยกับ IT Manager ที่ต้องสู้กับผู้บริหารอีกที" },
+                            { val: 1, label: "ต่ำ (1)", text: "คุยกับคนใช้งานที่ไม่มีอำนาจตัดสินใจ" }
+                        ]
                     },
                     {
-                        q: "8. มี Internal Champion ช่วยเราปิดดีลหรือไม่?",
-                        high: "มีคนวงในคอยเชียร์และบอกข้อมูลคู่แข่ง",
-                        medium: "มีคนชอบ Solution แต่ไม่มีอำนาจต่อรอง",
-                        low: "ไม่มีคนช่วย / คนในเฉยเมย"
+                        q: "8. มี Customer inside ช่วยเราปิดดีลหรือไม่?  ",
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "มีคนวงในคอยเชียร์และบอกข้อมูลคู่แข่ง" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "มีคนวงในให้ความร่วมมือดี ชี้แนะแนวทาง" },
+                            { val: 3, label: "ปานกลาง (3)", text: "มีคนชอบ Solution แต่ไม่มีอำนาจต่อรอง" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "ลูกค้าวางตัวเป็นกลาง ไม่ให้ข้อมูลลึก" },
+                            { val: 1, label: "ต่ำ (1)", text: "ไม่มีคนช่วย / คนในเฉยเมยหรือต่อต้าน" }
+                        ]
                     },
                     {
-                        q: "9. ทีม Security/Legal เป็นอุปสรรคหรือไม่?",
-                        high: "ผ่านการตรวจสอบแล้ว ไม่มีเงื่อนไขติดขัด",
-                        medium: "มีเงื่อนไขเยอะ แต่ปรับจูน Solution ได้",
-                        low: "มีเงื่อนไขที่เป็น Deal Breaker (เช่น ห้ามออกนอกประเทศ)"
+                        q: "9. มี Policy หรือ กฎ ระเบียบที่เป็นอุปสรรคหรือไม่?",
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "ผ่านการตรวจสอบแล้ว ไม่มีเงื่อนไขติดขัด" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "มีข้อกังวลเล็กน้อย แต่ฝ่าย IT ช่วยเคลียร์ได้" },
+                            { val: 3, label: "ปานกลาง (3)", text: "มีเงื่อนไขเยอะ แต่ปรับจูน Solution ได้" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "กฎระเบียบเข้มงวด ต้องใช้เวลาตรวจสอบนาน" },
+                            { val: 1, label: "ต่ำ (1)", text: "มีเงื่อนไขที่ทำให้ไม่สามารถนำเสนอได้" }
+                        ]
                     }
                 ]
             },
@@ -193,21 +267,33 @@
                 questions: [
                     {
                         q: "10. วันที่ต้อง Go-live แน่นอนคือเมื่อไหร่?",
-                        high: "ระบุวันชัดเจน สอดคล้องแผนงาน",
-                        medium: "ระบุเป็นไตรมาส เลื่อนได้เล็กน้อย",
-                        low: "ยังไม่มีกำหนดการที่แน่นอน (TBD)"
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "ระบุวันชัดเจน สอดคล้องแผนงาน" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "ระบุเป็นเดือนที่แน่นอน" },
+                            { val: 3, label: "ปานกลาง (3)", text: "ระบุเป็นไตรมาส เลื่อนได้เล็กน้อย" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "ระบุเป็นปีนี้ แต่ยังไม่แน่ชัด" },
+                            { val: 1, label: "ต่ำ (1)", text: "ยังไม่มีกำหนดการที่แน่นอน (TBD)" }
+                        ]
                     },
                     {
                         q: "11. ขั้นตอนการจัดซื้อ (Procurement) นานแค่ไหน?",
-                        high: "เร็ว (1-4 สัปดาห์) / ช่องทางพิเศษ",
-                        medium: "มาตรฐาน (1-2 เดือน)",
-                        low: "ซับซ้อน / ต้องประมูล (3-6 เดือน+)"
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "เร็วมาก (1-2 สัปดาห์) / ช่องทางพิเศษ" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "ปกติแต่กระชับ (2-4 สัปดาห์)" },
+                            { val: 3, label: "ปานกลาง (3)", text: "มาตรฐานองค์กรใหญ่ (1-2 เดือน)" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "หลายขั้นตอน/หลายคณะกรรมการ (2-3 เดือน)" },
+                            { val: 1, label: "ต่ำ (1)", text: "ซับซ้อน / ต้องประมูล (3-6 เดือน+)" }
+                        ]
                     },
                     {
                         q: "12. ความพร้อมของทีมงานลูกค้า?",
-                        high: "เตรียมทีมไว้ Support การย้ายระบบแล้ว",
-                        medium: "งานล้นมือ แต่พอจัดสรรเวลาได้",
-                        low: "ไม่มีคนช่วยเลย คาดหวังเราทำ 100%"
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "เตรียมทีมไว้ Support การย้ายระบบเต็มที่" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "มีทีมงานช่วย แต่ต้องให้เราไกด์ไลน์ใกล้ชิด" },
+                            { val: 3, label: "ปานกลาง (3)", text: "งานล้นมือ แต่พอจัดสรรเวลามาทำได้" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "แทบไม่มีเวลา คาดหวังเรา Lead ทั้งหมด" },
+                            { val: 1, label: "ต่ำ (1)", text: "ไม่มีคนช่วยเลย คาดหวังเราทำ 100%" }
+                        ]
                     }
                 ]
             },
@@ -218,26 +304,47 @@
                 color: "orange",
                 questions: [
                     {
-                        q: "13. ความซับซ้อนของระบบเดิม (Legacy)?",
-                        high: "Standard VM/Container (ย้ายง่าย)",
-                        medium: "ต้องแก้ Code หรือปรับ DB เล็กน้อย",
-                        low: "ระบบเก่ามาก / Cloud ไม่รองรับ"
+                        q: "13. ความซับซ้อนของระบบเดิม (Existing system)?",
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "Standard VM/Container (ย้ายง่าย)" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "ต้องอัปเกรด OS/DB เล็กน้อยก่อนย้าย" },
+                            { val: 3, label: "ปานกลาง (3)", text: "ต้องแก้ Code หรือปรับ DB Schema เล็กน้อย" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "ต้องทำ App Modenization หรือ App Asessment" },
+                            { val: 1, label: "ต่ำ (1)", text: "ระบบเก่ามาก (Mainframe) / Cloud ไม่รองรับ" }
+                        ]
                     },
                     {
                         q: "14. ความพร้อมด้าน Network/Connectivity?",
-                        high: "มี Link ความเร็วสูง / แผนย้ายข้อมูลชัดเจน",
-                        medium: "Bandwidth จำกัด / ใช้ Physical Disk ย้าย",
-                        low: "ข้อมูลเยอะมาก และไม่มีทางเชื่อมต่อที่ดี"
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "มี Link ความเร็วสูง (Direct Connect) ชัดเจน" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "มี VPN เสถียร Bandwidth เพียงพอ" },
+                            { val: 3, label: "ปานกลาง (3)", text: "Bandwidth จำกัด / ใช้ Physical Disk ย้าย" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "เป็น Internet ทั่วไป ย้ายข้อมูลได้ช้า" },
+                            { val: 1, label: "ต่ำ (1)", text: "ข้อมูลเยอะมาก และไม่มีทางเชื่อมต่อที่ดี" }
+                        ]
                     },
                     {
                         q: "15. Solution ของเราแก้ปัญหาได้ตรงจุดไหม?",
-                        high: "ตรงจุด 100% มี Case Study อ้างอิง",
-                        medium: "แก้ได้ 70-80% ส่วนที่เหลือใช้ 3rd party",
-                        low: "ต้อง Customize ใหม่หมด / เราไม่ชำนาญ"
+                        opts: [
+                            { val: 5, label: "สูง (5)", text: "ตรงจุด 100% มี Case Study อ้างอิง" },
+                            { val: 4, label: "ค่อนข้างสูง (4)", text: "ตรงจุด 90% อาจต้องปรับแต่ง Config เล็กน้อย" },
+                            { val: 3, label: "ปานกลาง (3)", text: "แก้ได้ 70-80% ส่วนที่เหลือใช้ 3rd party" },
+                            { val: 2, label: "ค่อนข้างต่ำ (2)", text: "ตรงโจทย์บางส่วน ต้อง Customize เยอะ" },
+                            { val: 1, label: "ต่ำ (1)", text: "ไม่ตรงโจทย์ / เราไม่ชำนาญ" }
+                        ]
                     }
                 ]
             }
         ];
+
+        // Color Mapping for 5 levels
+        const colorMap = {
+            5: { t: "text-green-600", b: "bg-green-500" },
+            4: { t: "text-blue-600", b: "bg-blue-500" },
+            3: { t: "text-yellow-600", b: "bg-yellow-500" },
+            2: { t: "text-orange-600", b: "bg-orange-500" },
+            1: { t: "text-red-600", b: "bg-red-500" }
+        };
 
         let scores = new Array(15).fill(null); 
 
@@ -262,51 +369,27 @@
                     html += `
                         <div class="space-y-3">
                             <p class="font-medium text-gray-800 text-sm md:text-base">${q.q}</p>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <!-- High Option -->
-                                <div onclick="selectOption(${currentIndex}, 5)" 
-                                     id="opt-${currentIndex}-5"
-                                     class="option-card border border-gray-200 rounded-lg p-3 relative hover:shadow-md">
-                                    <div class="flex items-start gap-2">
-                                        <div class="w-4 h-4 mt-1 rounded-full border border-gray-300 flex-shrink-0 flex items-center justify-center">
-                                            <div class="w-2 h-2 rounded-full bg-green-500 hidden indicator"></div>
-                                        </div>
-                                        <div>
-                                            <div class="text-xs font-bold text-green-600 mb-1">High (5)</div>
-                                            <div class="text-xs text-gray-600 leading-tight">${q.high}</div>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+                    `;
 
-                                <!-- Medium Option -->
-                                <div onclick="selectOption(${currentIndex}, 2)" 
-                                     id="opt-${currentIndex}-2"
-                                     class="option-card border border-gray-200 rounded-lg p-3 relative hover:shadow-md">
-                                    <div class="flex items-start gap-2">
-                                        <div class="w-4 h-4 mt-1 rounded-full border border-gray-300 flex-shrink-0 flex items-center justify-center">
-                                            <div class="w-2 h-2 rounded-full bg-yellow-500 hidden indicator"></div>
+                    q.opts.forEach(opt => {
+                        const c = colorMap[opt.val];
+                        html += `
+                                <div onclick="selectOption(${currentIndex}, ${opt.val})" 
+                                     id="opt-${currentIndex}-${opt.val}"
+                                     class="option-card border border-gray-200 rounded-lg p-3 relative hover:shadow-md flex flex-col">
+                                    <div class="flex items-start gap-2 mb-1">
+                                        <div class="w-4 h-4 mt-0.5 rounded-full border border-gray-300 flex-shrink-0 flex items-center justify-center bg-white z-10">
+                                            <div class="w-2 h-2 rounded-full ${c.b} hidden indicator"></div>
                                         </div>
-                                        <div>
-                                            <div class="text-xs font-bold text-yellow-600 mb-1">Medium (2)</div>
-                                            <div class="text-xs text-gray-600 leading-tight">${q.medium}</div>
-                                        </div>
+                                        <div class="text-xs font-bold ${c.t}">${opt.label}</div>
                                     </div>
+                                    <div class="text-xs text-gray-600 leading-tight pl-6 flex-1">${opt.text}</div>
                                 </div>
+                        `;
+                    });
 
-                                <!-- Low Option -->
-                                <div onclick="selectOption(${currentIndex}, 0)" 
-                                     id="opt-${currentIndex}-0"
-                                     class="option-card border border-gray-200 rounded-lg p-3 relative hover:shadow-md">
-                                    <div class="flex items-start gap-2">
-                                        <div class="w-4 h-4 mt-1 rounded-full border border-gray-300 flex-shrink-0 flex items-center justify-center">
-                                            <div class="w-2 h-2 rounded-full bg-red-500 hidden indicator"></div>
-                                        </div>
-                                        <div>
-                                            <div class="text-xs font-bold text-red-600 mb-1">Low (0)</div>
-                                            <div class="text-xs text-gray-600 leading-tight">${q.low}</div>
-                                        </div>
-                                    </div>
-                                </div>
+                    html += `
                             </div>
                         </div>
                     `;
@@ -323,9 +406,9 @@
 
         function selectOption(qIndex, value) {
             scores[qIndex] = value;
+            const validValues = [5, 4, 3, 2, 1];
             
-            // Visual Update
-            [0, 2, 5].forEach(v => {
+            validValues.forEach(v => {
                 const el = document.getElementById(`opt-${qIndex}-${v}`);
                 const indicator = el.querySelector('.indicator');
                 
@@ -368,7 +451,7 @@
             document.getElementById('header-score').innerText = Math.round(totalWeightedScore);
 
             updateStatus(totalWeightedScore);
-            return formattedScore; // Return for use in email
+            return formattedScore; 
         }
 
         function updateStatus(score) {
@@ -421,9 +504,7 @@
 
             if (!salesName || !customerName) {
                 alert("กรุณากรอกข้อมูล 'ชื่อผู้ใส่ข้อมูล' และ 'ชื่อลูกค้า' ให้ครบถ้วน");
-                // Scroll to top
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-                // Highlight inputs
                 if(!salesName) document.getElementById('sales_name').classList.add('border-red-500');
                 if(!customerName) document.getElementById('customer_name').classList.add('border-red-500');
                 return;
@@ -446,7 +527,7 @@
             body += `Date: ${new Date().toLocaleDateString('th-TH')}\n`;
             
             if (techReq) {
-                body += `\n[Technical Requirement]\n${techReq}\n`;
+                body += `\n[Technical Spec]\n${techReq}\n`;
             }
 
             body += `\nScore: ${score} / 100\n`;
@@ -466,9 +547,13 @@
                    
                    const questionObj = cat.questions[i];
                    let answerText = "- ยังไม่ได้ตอบ -";
-                   if (val === 5) answerText = `[High - 5 pts] ${questionObj.high}`;
-                   else if (val === 2) answerText = `[Medium - 2 pts] ${questionObj.medium}`;
-                   else if (val === 0) answerText = `[Low - 0 pts] ${questionObj.low}`;
+                   
+                   if (val !== null) {
+                       const selectedOpt = questionObj.opts.find(o => o.val === val);
+                       if (selectedOpt) {
+                           answerText = `[${selectedOpt.label}] ${selectedOpt.text}`;
+                       }
+                   }
                    
                    catQuestionsText += `   Q${qIdx+1}: ${questionObj.q}\n`;
                    catQuestionsText += `   => ${answerText}\n\n`;
@@ -486,9 +571,7 @@
             body += `Submitted via Web Scorecard.`;
 
             // 4. Open Mail Client
-            // Use encodeURIComponent for safety
             const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            
             window.location.href = mailtoLink;
         }
 
